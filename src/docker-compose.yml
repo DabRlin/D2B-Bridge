@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  dify-bisheng-proxy:
+    build: .
+    container_name: dify-bisheng-proxy
+    ports:
+      - "8000:8000"
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8000
+      - LOG_LEVEL=INFO
+      - BISHENG_BASE_URL=${BISHENG_BASE_URL}
+      - BISHENG_API_TOKEN=${BISHENG_API_TOKEN}
+      - BISHENG_DEFAULT_WORKFLOW_ID=${BISHENG_DEFAULT_WORKFLOW_ID}
+      - DEBUG_MODE=false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
